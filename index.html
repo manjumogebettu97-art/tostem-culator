@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tostem Project Cost Calculator</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to the external CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 flex items-center justify-center min-h-screen">
+
+    <div class="container bg-white rounded-2xl shadow-2xl p-8 lg:p-12 space-y-12 border border-gray-200">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-2">Tostem Project Cost Calculator</h1>
+            <p class="text-gray-600 text-lg">Calculate your estimated total costs for multiple Tostem windows.</p>
+        </header>
+
+        <form id="windowCalcForm" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+            <!-- Inputs section -->
+            <div class="space-y-8">
+                <h2 class="text-2xl font-bold text-gray-800 border-b-4 border-cyan-400 pb-3">Project Details</h2>
+                
+                <div class="input-group">
+                    <label for="numWindows" class="input-label">Number of Windows</label>
+                    <input type="number" id="numWindows" name="numWindows" min="1" value="1" class="input-field" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="windowType" class="input-label">Window Type</label>
+                    <select id="windowType" name="windowType" class="input-field">
+                        <option value="standard">Standard (₹1000/sq.m)</option>
+                        <option value="premium">Premium (₹1500/sq.m)</option>
+                        <option value="custom">Custom (₹2000/sq.m)</option>
+                    </select>
+                </div>
+
+                <h3 class="text-xl font-bold text-gray-800 border-t-2 border-gray-300 pt-6">Window Dimensions</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label for="height" class="input-label">Window Height (m)</label>
+                        <input type="number" id="height" name="height" step="0.1" value="1.5" class="input-field" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="width" class="input-label">Window Width (m)</label>
+                        <input type="number" id="width" name="width" step="0.1" value="2.0" class="input-field" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="installationCost" class="input-label">Installation Cost (per window)</label>
+                    <input type="number" id="installationCost" name="installationCost" step="100" value="500" class="input-field" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="gstRate" class="input-label">GST Rate (%)</label>
+                    <input type="number" id="gstRate" name="gstRate" step="1" value="18" class="input-field" required>
+                </div>
+                
+                <button type="button" id="calculateBtn" class="w-full action-button">
+                    Calculate
+                </button>
+            </div>
+
+            <!-- Results section -->
+            <div class="space-y-8">
+                <h2 class="text-2xl font-bold text-gray-800 border-b-4 border-cyan-400 pb-3">Estimated Project Cost</h2>
+                
+                <div class="result-box">
+                    <h3 class="result-title text-xl mb-4">Calculation Results</h3>
+                    <div id="result" class="grid grid-cols-2 gap-4 items-center">
+                        <p class="text-gray-600 font-medium">Cost per Window</p>
+                        <p id="costPerWindow" class="result-value text-right"></p>
+                        
+                        <p class="text-gray-600 font-medium">Total Windows Cost</p>
+                        <p id="totalWindowsCost" class="result-value text-right"></p>
+
+                        <p class="text-gray-600 font-medium">Total Installation Cost</p>
+                        <p id="totalInstallationCost" class="result-value text-right"></p>
+
+                        <p class="text-gray-600 font-medium">GST/Tax Amount</p>
+                        <p id="gstAmount" class="result-value text-right"></p>
+
+                        <p class="text-gray-600 font-medium text-lg">Final Total Cost</p>
+                        <p id="finalTotalCost" class="result-value text-right text-cyan-600"></p>
+                    </div>
+                </div>
+
+                <!-- Message Box for errors -->
+                <div id="messageBox" class="hidden p-4 rounded-xl bg-red-100 text-red-700"></div>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script> <!-- Link to the external JavaScript -->
+</body>
+</html>
